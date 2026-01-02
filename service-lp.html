@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待合管理サービス | 理容室・美容室向け</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        /* ヒーロー */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* セクション共通 */
+        section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #1e3a8a;
+        }
+        
+        /* 課題 */
+        .problem {
+            background: #f8f9fa;
+        }
+        .problem-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .problem-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .problem-list li::before {
+            content: "😥";
+            position: absolute;
+            left: 0;
+        }
+        
+        /* 解決策 */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .solution-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .solution-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .solution-card h3 {
+            margin-bottom: 10px;
+            color: #1e3a8a;
+        }
+        
+        /* 仕組み */
+        .flow {
+            background: #f8f9fa;
+        }
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .flow-step .num {
+            background: #3b82f6;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        /* スクリーンショット */
+        .screenshot {
+            text-align: center;
+        }
+        .screenshot img {
+            max-width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .screenshot-note {
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* 料金 */
+        .pricing {
+            background: #f8f9fa;
+            text-align: center;
+        }
+        .price-box {
+            background: white;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+        .price-note {
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .price-includes {
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .price-includes li {
+            padding: 8px 0;
+            list-style: none;
+        }
+        .price-includes li::before {
+            content: "✓ ";
+            color: #22c55e;
+            font-weight: bold;
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            text-align: center;
+        }
+        .cta h2 {
+            color: white;
+        }
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1e3a8a;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* フッター */
+        footer {
+            background: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヒーロー -->
+    <section class="hero">
+        <h1>✂️ 待合管理サービス</h1>
+        <p>お客様がスマホで待ち状況を確認できる<br>理容室・美容室向けのクラウドサービス</p>
+    </section>
+
+    <!-- 課題 -->
+    <section class="problem">
+        <h2>こんなお悩みありませんか？</h2>
+        <ul class="problem-list">
+            <li>「今混んでますか？」の電話対応が大変</li>
+            <li>お客様が来店したら満席で帰ってしまう</li>
+            <li>待ち時間の目安を伝えるのが難しい</li>
+            <li>予約システムは大げさすぎる</li>
+        </ul>
+    </section>
+
+    <!-- 解決策 -->
+    <section>
+        <h2>待合管理サービスで解決</h2>
+        <div class="solution-grid">
+            <div class="solution-card">
+                <div class="icon">📱</div>
+                <h3>QRコードで簡単確認</h3>
+                <p>お客様はスマホでQRコードを読み取るだけ。アプリ不要。</p>
+            </div>
+            <div class="solution-card">
+                <div class="icon">⏱️</div>
+                <h3>リアルタイム更新</h3>
+                <p>待ち人数や案内予測時間が自動で更新されます。</p>
+            </div>
+            <div class="solution-card">
+                <div class="icon">👆</div>
+                <h3>かんたん操作</h3>
+                <p>ボタンを押すだけ。高齢の方でも使いやすい設計。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 仕組み -->
+    <section class="flow">
+        <h2>使い方</h2>
+        <div class="flow-steps">
+            <div class="flow-step">
+                <div class="num">1</div>
+                <div>お客様が来店 → 待ち人数を＋1</div>
+            </div>
+            <div class="flow-step">
+                <div class="num">2</div>
+                <div>施術開始 → 「カット開始」ボタンを押す</div>
+            </div>
+            <div class="flow-step">
+                <div class="num">3</div>
+                <div>施術終了 → 「終了」ボタンを押す</div>
+            </div>
+            <div class="flow-step">
+                <div class="num">📱</div>
+                <div>お客様はスマホでいつでも待ち状況を確認</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- スクリーンショット -->
+    <section class="screenshot">
+        <h2>画面イメージ</h2>
+        <p>お客様が見る画面</p>
+        <div style="margin-top: 20px; background: #f0f0f0; padding: 40px; border-radius: 20px; display: inline-block;">
+            <div style="background: #3b82f6; color: white; padding: 20px; border-radius: 12px 12px 0 0; text-align: center;">
+                <div style="font-size: 1.2rem;">✂️ 〇〇理容室</div>
+                <div style="font-size: 0.9rem; opacity: 0.9;">📍 住所</div>
+            </div>
+            <div style="background: white; padding: 20px; text-align: center;">
+                <div style="display: inline-block; background: #22c55e; color: white; padding: 5px 20px; border-radius: 20px; font-size: 0.9rem;">● 営業中</div>
+                <div style="font-size: 2.5rem; font-weight: bold; margin: 15px 0; color: #1e3a8a;">2人待ち</div>
+                <div style="color: #666;">次のご案内: 約30分後</div>
+            </div>
+        </div>
+        <p class="screenshot-note">※実際の画面はより詳細な情報が表示されます</p>
+    </section>
+
+    <!-- 料金 -->
+    <section class="pricing">
+        <h2>料金</h2>
+        <div class="price-box">
+            <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                <div style="color: #666; font-size: 0.9rem;">初期導入費用</div>
+                <div class="price">20,000円<span>（税込）</span></div>
+                <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">店舗情報の設定・QRコード作成込み</p>
+            </div>
+            <div style="color: #666; font-size: 0.9rem;">月額利用料</div>
+            <div class="price">500円〜<span>（税込）</span></div>
+            <p class="price-note">いつでも解約可</p>
+            <ul class="price-includes">
+                <li>Webアプリ（お客様用・管理用）</li>
+                <li>リアルタイム同期</li>
+                <li>操作サポート</li>
+                <li>システムアップデート</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>まずはお気軽にご相談ください</h2>
+        <p>導入のご相談・デモのご依頼はこちら</p>
+        <a href="mailto:your-email@example.com" class="cta-button">お問い合わせ</a>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <p>© 2025 待合管理サービス</p>
+    </footer>
+</body>
+</html>
